@@ -1,0 +1,31 @@
+.story-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(346px, 34%); gap: clamp(36px, 5vw, 88px); padding-top: 32px; }
+.story-form { display: grid; gap: 24px; min-width: 0; }
+.story-form .art-field { font-size: 15px; min-height: 47px; padding: 11px 13px; line-height: 1.55; }
+.story-form .art-label > span:first-child { font-size: 14px; }
+.story-form textarea.art-field { min-height: 205px; }
+.story-sidebar { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.story-sidebar .display, .story-examples h2 { font-size: 24px; line-height: 1.25; margin-bottom: 14px; }
+.story-sidebar fieldset { min-width: 0; }
+.story-series { border-top: 1px solid var(--hairline); }
+.story-series legend { float: left; width: 100%; margin-top: 19px; }
+.story-series label { display: flex; width: 100%; padding: 11px 9px; align-items: baseline; gap: 12px; cursor: pointer; border-bottom: 1px solid var(--hairline); }
+.story-series label:hover, .story-examples button:hover, .story-sidebar .writer-control:hover { background: var(--paper); }
+.story-series label:has(input:checked) { background: #f3eadf; }
+.story-series input { accent-color: var(--crimson); }
+.story-series i { width: 8px; height: 8px; flex: none; margin-left: auto; }
+.story-series strong, .story-examples strong { display: block; font-size: 14px; font-weight: 660; }
+.story-series small { display: block; font-size: 12.5px; line-height: 1.5; color: var(--caption); margin-top: 3px; }
+.story-sidebar .art-segment button { padding: 4px; }
+.story-submit { display: flex; flex-wrap: wrap; gap: 11px 18px; align-items: center; border-top: 1px solid var(--hairline); padding-top: 21px; }
+.story-submit p { flex-basis: 100%; }
+.story-examples { margin-top: 39px; }
+.story-examples button { text-align: left; padding: 14px 16px; border: 1px solid var(--hairline); }
+.story-examples p { margin-top: 5px; }
+@media(max-width: 800px) {
+  .story-layout { display: flex; flex-direction: column; padding-top: 23px; gap: 24px; }
+  .story-layout > div:first-child, .story-sidebar, .story-form { display: contents; }
+  .story-sidebar .writer-control { order: -1; }
+  .story-submit { order: 1; }
+  .story-examples { order: 2; margin-top: 9px; }
+  .story-form .art-field { font-size: 16px; }
+}

@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "MQ Condensed";
+  src: url("/fonts/open-sans-condensed-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "MQ Sans";
+  src: url("/fonts/open-sans-latin-wght-normal.woff2") format("woff2-variations");
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "MQ Serif";
+  src: url("/fonts/liberation-serif-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "MQ Serif";
+  src: url("/fonts/liberation-serif-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+@theme {
+  --color-paper: #f7f2ea;
+  --color-ink: #151719;
+  --color-slate: #24292f;
+  --color-crimson: #d6001c;
+  --color-sand: #e7ccb1;
+  --color-ochre: #cd7c32;
+  --font-condensed: "MQ Condensed", "Arial Narrow", sans-serif;
+  --font-sans: "MQ Sans", "Open Sans", system-ui, sans-serif;
+  --font-serif: "MQ Serif", "Liberation Serif", Georgia, serif;
+}
+
+:root {
+  --paper: #f7f2ea;
+  --ink: #151719;
+  --slate: #24292f;
+  --crimson: #d6001c;
+  --sand: #e7ccb1;
+  --ochre: #cd7c32;
+}
+
+html,
+body {
+  background: #ebe6dd;
+  color: var(--ink);
+  font-family: "MQ Sans", "Open Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Application chrome helpers ---------- */
+.app-rule {
+  border-color: rgba(21, 23, 25, 0.14);
+}
+.field-input {
+  width: 100%;
+  background: #fffdf9;
+  border: 1px solid rgba(21, 23, 25, 0.16);
+  padding: 8px 10px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink);
+  outline: none;
+}
+.field-input:focus {
+  border-color: var(--crimson);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  white-space: nowrap;
+}
+.btn:hover {
+  background: var(--slate);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: rgba(21, 23, 25, 0.25);
+}
+.btn-ghost:hover {
+  background: rgba(21, 23, 25, 0.06);
+}
+.btn-crimson {
+  background: var(--crimson);
+  border-color: var(--crimson);
+  color: #fff;
+}
+.btn-crimson:hover {
+  background: #b80018;
+}
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: rgba(21, 23, 25, 0.6);
+}
+.display {
+  font-family: "MQ Condensed", "Arial Narrow", sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
+}
+
+/* ---------- Publication page (exported 1:1) ---------- */
+.pub-page {
+  position: relative;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "MQ Sans", "Open Sans", sans-serif;
+  width: 1080px;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
+.pub-page * {
+  box-sizing: border-box;
+}
+.pub-condensed {
+  font-family: "MQ Condensed", "Arial Narrow", sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.pub-serif {
+  font-family: "MQ Serif", "Liberation Serif", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+}
+.pub-body p {
+  margin: 0 0 0.9em 0;
+}
+.pub-body p:last-child {
+  margin-bottom: 0;
+}
+.pub-drop::first-letter {
+  font-family: "MQ Condensed", sans-serif;
+  float: left;
+  font-size: 4.1em;
+  line-height: 0.82;
+  padding: 0.07em 0.08em 0 0;
+  color: var(--accent, var(--crimson));
+}
+.pub-hl {
+  color: var(--accent, var(--crimson));
+}
+.pub-rule {
+  height: 0;
+  border-top: 1.5px solid var(--ink);
+}
+.pub-hair {
+  height: 0;
+  border-top: 1px solid rgba(21, 23, 25, 0.5);
+}
+.pub-img {
+  position: relative;
+  overflow: hidden;
+  background: #efe7da;
+}
+.pub-img img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: center;
+  display: block;
+}
+.pub-img.paper-blend img {
+  mix-blend-mode: multiply;
+}
