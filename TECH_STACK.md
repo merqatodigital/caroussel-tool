@@ -111,4 +111,4 @@ merqato-editorial-studio/
     └── writing.test.ts           # writing assistant tests
 ```
 
-**Snapshot note:** this archive contains the application source only. Bundled assets referenced by `README.md` (`public/plates`, `public/demo`, `public/fonts`, `studio-artwork/`) are not part of this snapshot — `ARTWORK.html` will show broken image links until those folders are restored.
+**Snapshot note:** the delivered archive contained the application source only — no image or font files. The repository now carries **placeholder** assets so every page renders: 12 plate PNGs + 4 demo PNGs in `public/plates` / `public/demo` (each labeled "placeholder" in the artwork itself), matching WebP previews in `public/plates/thumbs/`, the real Open Sans files (via Fontsource) plus Tinos standing in for Liberation Serif in `public/fonts/`, and an `icon.svg` favicon. Replace the placeholders with the original handoff artwork (`public/` and `studio-artwork/`) when the full download is available; `studio-artwork/cassette-and-compass.jpg` is optional and imported once on first run.
