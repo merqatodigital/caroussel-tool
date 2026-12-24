@@ -1,0 +1,46 @@
+/* Kasama design tokens — single source of truth. */
+
+:root {
+  --canvas: #0a0a0b;
+  --surface: #141416;
+  --surface-2: #1c1c1f;
+  --ink: #ededed;
+  --muted: #8a8a8f;
+  --faint: #55555a;
+  --hairline: rgba(255, 255, 255, 0.08);
+  --hairline-2: rgba(255, 255, 255, 0.14);
+  --ember: #e9a178;
+  --jade: #7fb69e;
+  --danger: #d96b6b;
+  --sand: #c9b79c;
+  --slate: #6b7a8f;
+  --rust: #b5694a;
+  --moss: #6e8b5f;
+
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-ui: "Geist Variable", "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, monospace;
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-micro: 200ms;
+  --dur-standard: 240ms;
+  --dur-leave: 400ms;
+  --dur-pulse: 900ms;
+}
+
+@utility grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@utility vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 49;
+  background: radial-gradient(ellipse at center, transparent 60%, rgba(0, 0, 0, 0.04) 100%);
+}

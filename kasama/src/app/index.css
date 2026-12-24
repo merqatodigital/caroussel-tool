@@ -1,0 +1,115 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+@import "@fontsource/instrument-serif/400.css";
+@import "./tokens.css";
+
+@theme {
+  --font-display: var(--font-display);
+  --font-ui: var(--font-ui);
+  --font-mono: var(--font-mono);
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-ember: var(--ember);
+  --color-jade: var(--jade);
+  --color-danger: var(--danger);
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  background: #000;
+  color: var(--ink);
+  font-family: var(--font-ui);
+}
+
+body {
+  overscroll-behavior: none;
+}
+
+#root {
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+}
+
+/* Desktop: center a 390x844 frame on #000. */
+.phone {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100dvh;
+  background: var(--canvas);
+  position: relative;
+  overflow-x: hidden;
+}
+
+@media (min-width: 768px) {
+  #root {
+    align-items: center;
+    padding: 24px 0;
+  }
+  .phone {
+    width: 390px;
+    height: 844px;
+    min-height: 844px;
+    border-radius: 8px;
+    border: 1px solid var(--hairline);
+    overflow-y: auto;
+  }
+}
+
+/* Type roles */
+.t-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  font-weight: 400;
+}
+.t-ui {
+  font-family: var(--font-ui);
+}
+.t-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.hairline {
+  border-color: var(--hairline);
+}
+
+/* Motion: opacity + translateY only. */
+.enter {
+  animation: enter var(--dur-standard) var(--ease) both;
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.leaving {
+  animation: leave var(--dur-leave) var(--ease) both;
+}
+@keyframes leave {
+  to {
+    opacity: 0;
+  }
+}

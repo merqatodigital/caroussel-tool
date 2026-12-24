@@ -1,0 +1,26 @@
+name = "kasama"
+main = "src/worker/index.ts"
+compatibility_date = "2026-11-01"
+
+# Replace with a real D1 database id after `wrangler d1 create kasama-db`.
+# Local development works without it (miniflare provisions a local D1).
+[vars]
+SESSION_SECRET = "dev-only-secret-replace-with-wrangler-secret"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "kasama-db"
+database_id = "00000000-0000-0000-0000-000000000000"
+
+# Durable Object: one CellRoom instance per H3 cell (WebSocket hub).
+[[durable_objects.bindings]]
+name = "CELL_ROOM"
+class_name = "CellRoom"
+
+[[migrations]]
+tag = "v1"
+new_classes = ["CellRoom"]
+
+# Expire visibility sessions every minute.
+[triggers]
+crons = ["* * * * *"]
