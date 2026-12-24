@@ -1,0 +1,28 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+.vercel/
+
+# Next / npm
+node_modules/
+.next/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+*.log
+.DS_Store
+
+# Keep later user backups, DB exports and test output out of source control.
+*.zip
+!src/app/api/assets/library.zip/
+*.dump
+*.sql.gz
+backups/
+qa-transfer/
+
+# Only this reviewed cover illustration is included from this folder.
+studio-artwork/*
+!studio-artwork/cassette-and-compass.jpg
